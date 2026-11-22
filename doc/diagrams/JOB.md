@@ -1,13 +1,15 @@
 @startuml
 class Job {
+    -int id
     -int arrivalTime
     -int burstTime
     -int priority
     -int remainingTime
     -int finishTime
     -bool isBatch
-    +Job(arrivalTime: int, burstTime: int, priority: int)
+    +Job(id: int, arrivalTime: int, burstTime: int, priority: int)
     +tick(): boolean
+    +getId() : int
     +getArrivalTime(): int
     +getBurstTime(): int
     +getRemainingTime(): int
