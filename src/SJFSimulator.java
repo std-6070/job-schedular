@@ -1,6 +1,6 @@
 import java.util.*
 
-public class SJFSimulator {
+public class SJFSimulator implements Scheduler {
 	
 	/* SJF-00
 	 *
@@ -15,17 +15,20 @@ public class SJFSimulator {
 		 * in this simulation.
 		 */
 
+		/* SJF-03
+		 *
+		 * Implement: Print simulation statistics after the simulation is done
+		 * in the previous code.
+		 */
+	}
+
+	@Override
+	public void simulate() {
 		/* SJF-02
 		 *
 		 * Implement: Start simulation. Read `doc/SJF.md`.
 		 * Make sure to print appropriate messages similar to the
 		 * assignment PDF file.
-		 */
-
-		/* SJF-03
-		 *
-		 * Implement: Print simulation statistics after the simulation is done
-		 * in the previous code.
 		 */
 	}
 };

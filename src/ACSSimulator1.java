@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class ACSSimulator1 {
+public class ACSSimulator1 implements Scheduler {
 	/* ACS-00
 	 *
 	 * Refactoring: These two variables decide the project. The assignment requires
@@ -47,7 +47,8 @@ public class ACSSimulator1 {
 		simulate();
 		printStatistics();
 	}
-
+	
+	@Override
 	public static void simulate() {
 		/* ACS-02
 		 *
