@@ -13,12 +13,9 @@ public class SJFSimulator implements Scheduler {
 		 *
 		 * Implement: Define a set of jobs that will be used
 		 * in this simulation.
-		 */
-
-		/* SJF-03
 		 *
-		 * Implement: Print simulation statistics after the simulation is done
-		 * in the previous code.
+		 * Start the simulation, then print job statistics, similar to 
+		 * PDF.
 		 */
 	}
 
@@ -29,6 +26,14 @@ public class SJFSimulator implements Scheduler {
 		 * Implement: Start simulation. Read `doc/SJF.md`.
 		 * Make sure to print appropriate messages similar to the
 		 * assignment PDF file.
+		 */
+	}
+
+	public void printStatistics() {
+		/* SJF-03
+		 *
+		 * Implement: Print simulation statistics after the simulation is done
+		 * in the previous code.
 		 */
 	}
 };
