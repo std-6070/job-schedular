@@ -1,3 +1,3 @@
 public interface Scheduler {
-	public void simulate();
+	void simulate();
 };
