@@ -137,20 +137,44 @@ public class ACSSimulator1 implements Scheduler {
 	}
 
 	public static void contextSwitch(int time) {
-		/* ACS-03
-		 *
-		 * Implement: Context Switching. Change the `currentJob` variable. Decide
-		 * which Job gets into readyQueue (teir 1) or batchQueue (teir 2) queues.
-		 *
-		 * If the current job `currentJob` is marked as Batch, don't switch context,
-		 * as this means that it is in non-preemitive state. Use `Job.isBatch()` to check.
-		 */
+		  Job previousJob = currentJob;
+ 
+    if (previousJob != null && previousJob.isBatch()) {
+        return;
+    }
+ 
+    if (previousJob != null) {
+        previousJob.markAsBatch();
+        batchQueue.offer(previousJob);
+        currentJob = null;
+    }
 
-		/* ACS-04
-		 *
-		 * Implement: Print appropriate and pretty message similar to that in
-		 * the assignment. Indicaing the switching process.
-		 */
+    
+    if (!readyQueue.isEmpty()) {
+        currentJob = readyQueue.poll();
+    }
+   
+    else if (!batchQueue.isEmpty()) {
+        currentJob = batchQueue.poll();
+    }
+
+    if (previousJob != null && currentJob != null) {
+        System.out.println(
+            "Context switch saves J" + previousJob.getId()
+            + " and loads J" + currentJob.getId()
+        );
+    }
+    else if (previousJob == null && currentJob != null) {
+        System.out.println(
+            "Context switch loads J" + currentJob.getId()
+        );
+    }
+    else if (previousJob != null) {
+        System.out.println(
+            "Context switch saves J" + previousJob.getId()
+            + " (CPU is now idle)"
+        );
+    }
 	}
 
 	// the aging mechanism tier 3
