@@ -22,12 +22,12 @@ you have to tell them.
 
 | File                         | Code      | State |   Comment                                                      |
 | :--------------------------- | :-------- | :---- | :------------------------------------------------------------- |
-| `src/Job.java`               |  JOB      |  [ ]  |  Implement the unit; Read `doc/SJF.md`, `doc/diagrams/SJF.md`  |
+| `src/Job.java`               |  JOB      |  [x]  |  Implement the unit; Read `doc/SJF.md`, `doc/diagrams/SJF.md`  |
 | `src/SJFSimulator.java`      |  SJF      |       |  Preemitive Shorest Job First Scheduler.                       |
 |                              |  SJF-00   |  [ ]  |                                                                |
 |                              |  SJF-01   |  [ ]  |                                                                |
 |                              |  SJF-02   |  [ ]  |                                                                |
-|                              |  SJF-03   |  [ ]  |                                                                |
+|                              |  SJF-03   |  [x]  |                                                                |
 | `src/ACSSimulator1.java`     |  ACS      |       |  Multi-level Queue Scheduler; With `Q=3`, `CS=0`.              |
 |                              |  ACS-00   |  [x]  |                                                                |
 |                              |  ACS-01   |  [x]  |                                                                |
