@@ -31,7 +31,7 @@ you have to tell them.
 | `src/ACSSimulator1.java`     |  ACS      |       |  Multi-level Queue Scheduler; With `Q=3`, `CS=0`.              |
 |                              |  ACS-00   |  [x]  |                                                                |
 |                              |  ACS-01   |  [x]  |                                                                |
-|                              |  ACS-02   |  [ ]  |                                                                |
+|                              |  ACS-02   |  [x]  |                                                                |
 |                              |  ACS-03   |  [ ]  |                                                                |
 |                              |  ACS-04   |  [ ]  |                                                                |
 |                              |  ACS-05   |  [ ]  |                                                                |
