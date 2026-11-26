@@ -19,7 +19,7 @@ public class ACSSimulator1 implements Scheduler {
 	public static PriorityQueue<Job> readyQueue = new PriorityQueue<>(
 			Comparator.comparingInt(Job::getPriority)
 				.thenComparingInt(Job::getArrivalTime));
-	
+
 	// tier-2 queue
 	public static PriorityQueue<Job> batchQueue = new PriorityQueue<>(
 			Comparator.comparingInt(Job::getPriority));
@@ -40,25 +40,21 @@ public class ACSSimulator1 implements Scheduler {
 		 * Fix: Allow Job() constructor to receive input.
 		 * The input should be in the same order as Job() constructor
 		 */
-		Job j1 = new Job(1, 0, 4, 2);
-		Job j2 = new Job(2, 1, 7, 3);
-		Job j3 = new Job(3, 3, 2, 1);
-
-		arrivalQueue.offer(j1);
-		arrivalQueue.offer(j2);
-		arrivalQueue.offer(j3);
+		arrivalQueue.offer(new Job(1, 0, 4, 2));
+		arrivalQueue.offer(new Job(2, 1, 7, 3));
+		arrivalQueue.offer(new Job(3, 3, 2, 1));
 
 		new ACSSimulator1().simulate();
 		printStatistics();
 	}
-	
+
 	@Override
 	public void simulate() {
 		/* ACS-02
 		 *
 		 * Implement: Main loop scheduler. And print meaningful messages.
 		 */
-		
+
 		int time = 0;
 
 		// used for printing output
@@ -75,21 +71,19 @@ public class ACSSimulator1 implements Scheduler {
 		while(!arrivalQueue.isEmpty() ||
 			!readyQueue.isEmpty() ||
 			!batchQueue.isEmpty() || currentJob != null) {
-			
-			while(!arrivalQueue.isEmpty() && arrivalQueue.peek().getArrivalTime() <= time) {
-				readyQueue.offer(arrivalQueue.poll());
-			}
+
+			admitArrivals(time);
 
 			// usually this will be called only once when
 			// the program gets here the first time.
 			if(!readyQueue.isEmpty() && currentJob == null) {
 				currentJob = readyQueue.poll();
 			}
-			
-			System.out.printf("%-6d %-6s ", time, printJobName ? "J" + currentJob.getId() : "");
+
+			System.out.printf("%-6d %-6s ", time, printJobName ? currentJob : "");
 			printJobName = false;
 
-			System.out.print("              ");
+			System.out.print(" ".repeat(14));
 			System.out.print("Tier 1:[");
 
 			if(readyQueue.isEmpty()) {
@@ -97,22 +91,22 @@ public class ACSSimulator1 implements Scheduler {
 			} else {
 				for(Job j : readyQueue) {
 					System.out.printf("%s (rem: %d, pri: %d), ",
-							"J" + j.getId(), j.getRemainingTime(), j.getPriority());
+							j, j.getRemainingTime(), j.getPriority());
 				}
 			}
 
 			System.out.print("]\n");
 
 			if(batchQueue.isEmpty() && readyQueue.isEmpty()) {
-				System.out.print("              ");
+				System.out.print(" ".repeat(14));
 				System.out.print("Tier 2:[");
 				System.out.print("Empty");
 			} else if(!batchQueue.isEmpty()) {
-				System.out.print("              ");
+				System.out.print(" ".repeat(14));
 				System.out.print("Tier 2:[");
 				for(Job j : batchQueue) {
 					System.out.printf("%s (rem: %d, pri: %d), ",
-							"J" + j.getId(), j.getRemainingTime(), j.getPriority());
+							j, j.getRemainingTime(), j.getPriority());
 				}
 				System.out.print("]\n");
 			}
@@ -140,50 +134,55 @@ public class ACSSimulator1 implements Scheduler {
 		}
 	}
 
-	public static void contextSwitch(int time) {
-		  Job previousJob = currentJob;
- 
-    if (previousJob != null && previousJob.isBatch()) {
-        return;
-    }
- 
-    if (previousJob != null) {
-        previousJob.markAsBatch();
-        batchQueue.offer(previousJob);
-        currentJob = null;
-    }
+	public void admitArrivals(int time) {
+		while(!arrivalQueue.isEmpty() && arrivalQueue.peek().getArrivalTime() <= time) {
+			readyQueue.offer(arrivalQueue.poll());
+		}
+	}
 
-    
-    if (!readyQueue.isEmpty()) {
-        currentJob = readyQueue.poll();
-    }
-   
-    else if (!batchQueue.isEmpty()) {
-        currentJob = batchQueue.poll();
-    }
+	public void contextSwitch(int time) {
+		Job previousJob = currentJob;
 
-    if (previousJob != null && currentJob != null) {
-        System.out.println(
-            "Context switch saves J" + previousJob.getId()
-            + " and loads J" + currentJob.getId()
-        );
-    }
-    else if (previousJob == null && currentJob != null) {
-        System.out.println(
-            "Context switch loads J" + currentJob.getId()
-        );
-    }
-    else if (previousJob != null) {
-        System.out.println(
-            "Context switch saves J" + previousJob.getId()
-            + " (CPU is now idle)"
-        );
-    }
+		if (previousJob != null && previousJob.isBatch()) {
+			return;
+		}
+
+		if (previousJob != null) {
+			previousJob.markAsBatch();
+			batchQueue.offer(previousJob);
+			currentJob = null;
+		}
+
+		if (!readyQueue.isEmpty()) {
+			currentJob = readyQueue.poll();
+		}
+
+		else if (!batchQueue.isEmpty()) {
+			currentJob = batchQueue.poll();
+		}
+
+		if (previousJob != null && currentJob != null) {
+			System.out.println(
+				"Context switch saves J" + previousJob.getId()
+				+ " and loads J" + currentJob.getId()
+			);
+		}
+		else if (previousJob == null && currentJob != null) {
+			System.out.println(
+				"Context switch loads J" + currentJob.getId()
+			);
+		}
+		else if (previousJob != null) {
+			System.out.println(
+				"Context switch saves J" + previousJob.getId()
+				+ " (CPU is now idle)"
+			);
+		}
 	}
 
 	// the aging mechanism tier 3
 	// called by simulate()
-	public static void handleAging(int time) {
+	public void handleAging(int time) {
 		if (currentJob != null) {
 			lastDispatchTime.put(currentJob, time);
 		}
@@ -263,4 +262,5 @@ public class ACSSimulator1 implements Scheduler {
 		System.out.printf("%-8s %10s %14.2f %12.2f%n", "Average", "",
 				totalTurnaround / jobCount, totalWaiting / jobCount);
 	}
+
 };

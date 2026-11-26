@@ -24,16 +24,16 @@ you have to tell them.
 | :--------------------------- | :-------- | :---- | :------------------------------------------------------------- |
 | `src/Job.java`               |  JOB      |  [x]  |  Implement the unit; Read `doc/SJF.md`, `doc/diagrams/SJF.md`  |
 | `src/SJFSimulator.java`      |  SJF      |       |  Preemitive Shorest Job First Scheduler.                       |
-|                              |  SJF-00   |  [ ]  |                                                                |
-|                              |  SJF-01   |  [ ]  |                                                                |
-|                              |  SJF-02   |  [ ]  |                                                                |
+|                              |  SJF-00   |  [x]  |                                                                |
+|                              |  SJF-01   |  [x]  |                                                                |
+|                              |  SJF-02   |  [x]  |                                                                |
 |                              |  SJF-03   |  [x]  |                                                                |
 | `src/ACSSimulator1.java`     |  ACS      |       |  Multi-level Queue Scheduler; With `Q=3`, `CS=0`.              |
 |                              |  ACS-00   |  [x]  |                                                                |
 |                              |  ACS-01   |  [x]  |                                                                |
 |                              |  ACS-02   |  [x]  |                                                                |
-|                              |  ACS-03   |  [ ]  |                                                                |
-|                              |  ACS-04   |  [ ]  |                                                                |
+|                              |  ACS-03   |  [x]  |                                                                |
+|                              |  ACS-04   |  [x]  |                                                                |
 |                              |  ACS-05   |  [x]  |                                                                |
 |                              |  ACS-06   |  [x]  |                                                                |
 |                              |  ACS-07   |  [x]  |                                                                |
