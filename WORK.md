@@ -37,9 +37,9 @@ you have to tell them.
 |                              |  ACS-05   |  [x]  |                                                                |
 |                              |  ACS-06   |  [x]  |                                                                |
 |                              |  ACS-07   |  [x]  |                                                                |
-| `src/ACSSimulator2.java`     |  ACS2     |  [ ]  |  Same as `ACSSimulator1`. But with different `Q=3`, and `CS=1`.|
-| `src/ACSSimulator3.java`     |  ACS3     |  [ ]  |  Same as `ACSSimulator1`. But with different `Q=2`, and `CS=2`.|
-| `src/ACSSimulator4.java`     |  ACS4     |  [ ]  |  Same as `ACSSimulator1`. But with different `Q=4`, and `CS=2`.|
+| `src/ACSSimulator2.java`     |  ACS2     |  [x]  |  Same as `ACSSimulator1`. But with different `Q=3`, and `CS=1`.|
+| `src/ACSSimulator3.java`     |  ACS3     |  [x]  |  Same as `ACSSimulator1`. But with different `Q=2`, and `CS=2`.|
+| `src/ACSSimulator4.java`     |  ACS4     |  [x]  |  Same as `ACSSimulator1`. But with different `Q=4`, and `CS=2`.|
 
 
 ### Individual Tasks
