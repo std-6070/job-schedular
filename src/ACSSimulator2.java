@@ -187,7 +187,8 @@ public class ACSSimulator1 implements Scheduler {
 		effectivePriority.put(job, job.getPriority() - waitingTime / AGING_INTERVAL);
 	}
 
-	public static void printStatistics() {
+	@Override
+	public void printStatistics() {
 		if (doneList.isEmpty()) {
 			System.out.println("No jobs completed.");
 			return;
@@ -217,5 +218,4 @@ public class ACSSimulator1 implements Scheduler {
 		System.out.printf("%-8s %10s %14.2f %12.2f\n", "Average", "",
 				totalTurnaround / jobCount, totalWaiting / jobCount);
 	}
-
 };

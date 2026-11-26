@@ -94,7 +94,8 @@ public class SJFSimulator implements Scheduler {
         System.out.println(time + "\t" + (currentJob == null ? "Idle" : currentJob) + "\tReady: " + queue);
     }
 
-    public static void printStatistics() {
+	@Override
+    public void printStatistics() {
         /* SJF-03
          *
          * Print simulation statistics after simulate() has finished.
