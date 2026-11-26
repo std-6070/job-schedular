@@ -1,33 +1,21 @@
 import java.util.*;
 
 public class ACSSimulator1 implements Scheduler {
-	/* ACS-00
-	 *
-	 * Refactoring: These two variables decide the project. The assignment requires
-	 * multiple test cases with different values for these two.
-	 *
-	 * It would be as easy as copying this whole file with a different file name,
-	 * and changing these two variables with different values to see the output result
-	 */
 	public static final int Q = 3;
 	public static final int CS = 0;
 
 	public static PriorityQueue<Job> arrivalQueue = new PriorityQueue<>(
 			Comparator.comparingInt(Job::getArrivalTime));
 
-	// tier-1 queue
 	public static PriorityQueue<Job> readyQueue = new PriorityQueue<>(
 			Comparator.comparingInt(Job::getPriority)
 				.thenComparingInt(Job::getArrivalTime));
 
-	// tier-2 queue
 	public static PriorityQueue<Job> batchQueue = new PriorityQueue<>(
 			Comparator.comparingInt(Job::getPriority));
 
-	// a list of terminated processes
 	public static LinkedList<Job> doneList = new LinkedList<>();
 
-	// current running job
 	public static Job currentJob = null;
 
 	private static final int AGING_INTERVAL = 4;
@@ -35,11 +23,6 @@ public class ACSSimulator1 implements Scheduler {
 	private static final Map<Job, Integer> effectivePriority = new HashMap<>();
 
 	public static void main(String args[]) {
-		/* ACS-01
-		 *
-		 * Fix: Allow Job() constructor to receive input.
-		 * The input should be in the same order as Job() constructor
-		 */
 		arrivalQueue.offer(new Job(1, 0, 4, 2));
 		arrivalQueue.offer(new Job(2, 1, 7, 3));
 		arrivalQueue.offer(new Job(3, 3, 2, 1));
@@ -50,19 +33,8 @@ public class ACSSimulator1 implements Scheduler {
 
 	@Override
 	public void simulate() {
-		/* ACS-02
-		 *
-		 * Implement: Main loop scheduler. And print meaningful messages.
-		 */
-
 		int time = 0;
 
-		// Total: 14 Space
-		// 6 for time
-		// space
-		// 6 for Job ID
-		// space
-		// The rest for tier status
 		System.out.printf("%-6s %-6s %s\n", "time", "job", "tier");
 
 		while(!arrivalQueue.isEmpty() ||
@@ -71,8 +43,6 @@ public class ACSSimulator1 implements Scheduler {
 
 			admitArrivals(time);
 
-			// usually this will be called only once when
-			// the program gets here the first time.
 			if(!readyQueue.isEmpty() && currentJob == null) {
 				currentJob = readyQueue.poll();
 			}
@@ -117,7 +87,6 @@ public class ACSSimulator1 implements Scheduler {
 			if(time % Q == 0 || currentJob == null) {
 				contextSwitch(time);
 
-				// simulate context switch time
 				time += CS;
 
 				handleAging(time);
@@ -171,8 +140,6 @@ public class ACSSimulator1 implements Scheduler {
 		}
 	}
 
-	// the aging mechanism tier 3
-	// called by simulate()
 	public void handleAging(int time) {
 		if (currentJob != null) {
 			lastDispatchTime.put(currentJob, time);
