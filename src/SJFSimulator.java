@@ -64,7 +64,7 @@ public class SJFSimulator implements Scheduler {
                 lastJob = currentJob;
             }
             printStep();
-            boolean alive = currentJob != null && currentJob.tick(time);
+            boolean alive = currentJob != null && currentJob.tick();
             time++;
             if (currentJob != null && !alive) {
                 currentJob.setFinishTime(time);
@@ -112,8 +112,8 @@ public class SJFSimulator implements Scheduler {
         // ── header ────────────────────────────────────────────────────────────
         System.out.println();
         System.out.println("=".repeat(60));
-        System.out.printf("%-9s %8s %12s %10s %10s%n",
-                "Process", "Finish", "Turnaround", "Waiting", "Response");
+        System.out.printf("%-9s %8s %12s %10s%n",
+                "Process", "Finish", "Turnaround", "Waiting");
         System.out.println("-".repeat(60));
 
         // ── per-process rows (sorted by id, original doneList unchanged) ──────
@@ -127,14 +127,12 @@ public class SJFSimulator implements Scheduler {
             int finish     = j.getFinishTime();
             int turnaround = j.getTurnaroundTime();
             int waiting    = j.getWaitingTime();
-            int response   = j.getResponseTime();
 
-            System.out.printf("%-9s %8d %12d %10d %10s%n",
+            System.out.printf("%-9s %8d %12d %10d%n",
                     "P" + j.getId(),
                     finish,
                     turnaround,
-                    waiting,
-                    response >= 0 ? Integer.toString(response) : "N/A");
+                    waiting);
 
             totalTurnaround += turnaround;
             totalWaiting    += waiting;
