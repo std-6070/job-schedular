@@ -206,8 +206,8 @@ public class ACSSimulator1 implements Scheduler {
 		for (Job job : sortedJobs) {
 			int turnaround = job.getTurnaroundTime();
 			int waiting = job.getWaitingTime();
-			System.out.printf("J%-7d %10d %14d %12d\n",
-					job.getId(), job.getFinishTime(), turnaround, waiting);
+			System.out.printf("%-8s %10d %14d %12d\n",
+					job, job.getFinishTime(), turnaround, waiting);
 			totalTurnaround += turnaround;
 			totalWaiting += waiting;
 		}
