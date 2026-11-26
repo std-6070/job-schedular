@@ -201,7 +201,7 @@ public class ACSSimulator1 implements Scheduler {
 
 		System.out.println();
 		System.out.println("ACS Scheduler Statistics");
-		System.out.printf("%-8s %10s %14s %12s%n", "Job", "Finish", "Turnaround", "Waiting");
+		System.out.printf("%-8s %10s %14s %12s\n", "Job", "Finish", "Turnaround", "Waiting");
 		System.out.println("-----------------------------------------------");
 
 		double totalTurnaround = 0;
@@ -209,7 +209,7 @@ public class ACSSimulator1 implements Scheduler {
 		for (Job job : sortedJobs) {
 			int turnaround = job.getTurnaroundTime();
 			int waiting = job.getWaitingTime();
-			System.out.printf("J%-7d %10d %14d %12d%n",
+			System.out.printf("J%-7d %10d %14d %12d\n",
 					job.getId(), job.getFinishTime(), turnaround, waiting);
 			totalTurnaround += turnaround;
 			totalWaiting += waiting;
@@ -217,7 +217,7 @@ public class ACSSimulator1 implements Scheduler {
 
 		int jobCount = sortedJobs.size();
 		System.out.println("-----------------------------------------------");
-		System.out.printf("%-8s %10s %14.2f %12.2f%n", "Average", "",
+		System.out.printf("%-8s %10s %14.2f %12.2f\n", "Average", "",
 				totalTurnaround / jobCount, totalWaiting / jobCount);
 	}
 
