@@ -46,33 +46,8 @@ public class ACSSimulator1 implements Scheduler {
 			if(!readyQueue.isEmpty() && currentJob == null) {
 				currentJob = readyQueue.poll();
 			}
-
-			System.out.printf("%-6d %-6s ", time, currentJob);
-			System.out.print("Tier 1:[");
-
-			if(readyQueue.isEmpty()) {
-				System.out.print("Empty");
-			} else {
-				for(Job j : readyQueue) {
-					System.out.printf("%s (rem: %d, pri: %d), ",
-							j, j.getRemainingTime(), j.getPriority());
-				}
-			}
-
-			System.out.println("]");
-
-			if(batchQueue.isEmpty() && readyQueue.isEmpty()) {
-				System.out.print(" ".repeat(14));
-				System.out.println("Tier 2:[Empty]");
-			} else if(!batchQueue.isEmpty()) {
-				System.out.print(" ".repeat(14));
-				System.out.print("Tier 2:[");
-				for(Job j : batchQueue) {
-					System.out.printf("%s (rem: %d, pri: %d), ",
-							j, j.getRemainingTime(), j.getPriority());
-				}
-				System.out.println("]");
-			}
+			
+			printStep(time);
 
 			if(currentJob != null) {
 				boolean running = currentJob.tick();
@@ -91,6 +66,35 @@ public class ACSSimulator1 implements Scheduler {
 
 				handleAging(time);
 			}
+		}
+	}
+
+	public void printStep(int time) {
+		System.out.printf("%-6d %-6s ", time, currentJob);
+		System.out.print("Tier 1:[");
+
+		if(readyQueue.isEmpty()) {
+			System.out.print("Empty");
+		} else {
+			for(Job j : readyQueue) {
+				System.out.printf("%s (rem: %d, pri: %d), ",
+						j, j.getRemainingTime(), j.getPriority());
+			}
+		}
+
+		System.out.println("]");
+
+		if(batchQueue.isEmpty() && readyQueue.isEmpty()) {
+			System.out.print(" ".repeat(14));
+			System.out.println("Tier 2:[Empty]");
+		} else if(!batchQueue.isEmpty()) {
+			System.out.print(" ".repeat(14));
+			System.out.print("Tier 2:[");
+			for(Job j : batchQueue) {
+				System.out.printf("%s (rem: %d, pri: %d), ",
+						j, j.getRemainingTime(), j.getPriority());
+			}
+			System.out.println("]");
 		}
 	}
 
