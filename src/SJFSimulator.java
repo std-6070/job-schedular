@@ -124,7 +124,7 @@ public class SJFSimulator implements Scheduler {
             int waiting    = j.getWaitingTime();
 
             System.out.printf("%-9s %8d %12d %10d\n",
-                    "P" + j.getId(),
+                    j,
                     finish,
                     turnaround,
                     waiting);
