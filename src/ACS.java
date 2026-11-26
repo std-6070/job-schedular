@@ -46,22 +46,17 @@ public class ACS implements Scheduler {
 			}
 			
 			printStep(time);
-
-			if(currentJob != null) {
-				boolean running = currentJob.tick();
-				if(!running) {
-					currentJob.setFinishTime(time);
-					doneList.add(currentJob);
-					currentJob = null;
-				}
+			boolean running = currentJob != null && currentJob.tick();
+			time++;
+			if(currentJob != null && !running) {
+				currentJob.setFinishTime(time);
+				doneList.add(currentJob);
+				currentJob = null;
 			}
 
-			time++;
 			if(time % Q == 0 || currentJob == null) {
 				contextSwitch(time);
-
 				time += CS;
-
 				handleAging(time);
 			}
 		}
