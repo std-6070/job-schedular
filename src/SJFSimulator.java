@@ -112,7 +112,7 @@ public class SJFSimulator implements Scheduler {
         // ── header ────────────────────────────────────────────────────────────
         System.out.println();
         System.out.println("=".repeat(60));
-        System.out.printf("%-9s %8s %12s %10s%n",
+        System.out.printf("%-9s %8s %12s %10s\n",
                 "Process", "Finish", "Turnaround", "Waiting");
         System.out.println("-".repeat(60));
 
@@ -128,7 +128,7 @@ public class SJFSimulator implements Scheduler {
             int turnaround = j.getTurnaroundTime();
             int waiting    = j.getWaitingTime();
 
-            System.out.printf("%-9s %8d %12d %10d%n",
+            System.out.printf("%-9s %8d %12d %10d\n",
                     "P" + j.getId(),
                     finish,
                     turnaround,
@@ -141,7 +141,7 @@ public class SJFSimulator implements Scheduler {
         // ── averages ──────────────────────────────────────────────────────────
         int n = doneList.size();
         System.out.println("=".repeat(60));
-        System.out.printf("%-6s %8s %12.2f %10.2f%n",
+        System.out.printf("%-6s %8s %12.2f %10.2f\n",
                 "Avg", "",
                 totalTurnaround / n,
                 totalWaiting    / n);
