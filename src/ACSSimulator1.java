@@ -122,21 +122,14 @@ public class ACSSimulator1 implements Scheduler {
 		}
 
 		if (previousJob != null && currentJob != null) {
-			System.out.println(
-				"Context switch saves J" + previousJob.getId()
-				+ " and loads J" + currentJob.getId()
-			);
+			System.out.printf("Context switch saves %s and loads %s\n",
+					previousJob, currentJob);
 		}
 		else if (previousJob == null && currentJob != null) {
-			System.out.println(
-				"Context switch loads J" + currentJob.getId()
-			);
+			System.out.printf("Context switch loads %s\n", currentJob);
 		}
 		else if (previousJob != null) {
-			System.out.println(
-				"Context switch saves J" + previousJob.getId()
-				+ " (CPU is now idle)"
-			);
+			System.out.printf("Context switch saves %s (CPU is now idle)", previousJob);
 		}
 	}
 
