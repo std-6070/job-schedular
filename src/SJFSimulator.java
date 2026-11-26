@@ -1,7 +1,6 @@
 import java.util.*;
 
 public class SJFSimulator implements Scheduler {
-
     /* SJF-00
      *
      * Implement: Define the variables that you will use here.
@@ -13,15 +12,17 @@ public class SJFSimulator implements Scheduler {
     public static final int CS = 0;
     public static final PriorityQueue<Job> arrivalQueue = new PriorityQueue<>(
             Comparator.comparingInt(Job::getArrivalTime).thenComparingInt(Job::getId));
+	
     public static final PriorityQueue<Job> readyQueue = new PriorityQueue<>(
             Comparator.comparingInt(Job::getRemainingTime)
                     .thenComparingInt(Job::getArrivalTime)
                     .thenComparingInt(Job::getId));
+
     public static final LinkedList<Job> doneList = new LinkedList<>();
+	
     public static Job currentJob = null;
     public static Job lastJob = null;
     public static int time = 0;
-
 
     public static void main(String[] args) {
         /* SJF-01
@@ -38,7 +39,6 @@ public class SJFSimulator implements Scheduler {
         new SJFSimulator().simulate();
         printStatistics();
     }
-
 
     @Override
     public void simulate() {
@@ -74,7 +74,6 @@ public class SJFSimulator implements Scheduler {
         }
     }
 
-
     private static void admitArrivals() {
         while (!arrivalQueue.isEmpty() && arrivalQueue.peek().getArrivalTime() <= time)
             readyQueue.add(arrivalQueue.poll());
@@ -95,7 +94,6 @@ public class SJFSimulator implements Scheduler {
         System.out.println(time + "\t" + (currentJob == null ? "Idle" : currentJob) + "\tReady: " + queue);
     }
 
-
     public static void printStatistics() {
         /* SJF-03
          *
@@ -103,22 +101,19 @@ public class SJFSimulator implements Scheduler {
          * Columns: Process | Finish | Turnaround | Waiting | Response
          * Footer:  Average Turnaround, Average Waiting
          */
-
         if (doneList.isEmpty()) {
             System.out.println("No jobs completed.");
             return;
         }
 
-        // ── header ────────────────────────────────────────────────────────────
         System.out.println();
         System.out.println("=".repeat(60));
         System.out.printf("%-9s %8s %12s %10s\n",
                 "Process", "Finish", "Turnaround", "Waiting");
         System.out.println("-".repeat(60));
 
-        // ── per-process rows (sorted by id, original doneList unchanged) ──────
         double totalTurnaround = 0;
-        double totalWaiting    = 0;
+        double totalWaiting = 0;
 
         List<Job> sorted = new ArrayList<>(doneList);
         sorted.sort(Comparator.comparingInt(Job::getId));
@@ -138,7 +133,6 @@ public class SJFSimulator implements Scheduler {
             totalWaiting    += waiting;
         }
 
-        // ── averages ──────────────────────────────────────────────────────────
         int n = doneList.size();
         System.out.println("=".repeat(60));
         System.out.printf("%-6s %8s %12.2f %10.2f\n",
