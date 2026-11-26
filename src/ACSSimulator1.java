@@ -57,9 +57,6 @@ public class ACSSimulator1 implements Scheduler {
 
 		int time = 0;
 
-		// used for printing output
-		boolean printJobName = true;
-
 		// Total: 14 Space
 		// 6 for time
 		// space
@@ -80,10 +77,7 @@ public class ACSSimulator1 implements Scheduler {
 				currentJob = readyQueue.poll();
 			}
 
-			System.out.printf("%-6d %-6s ", time, printJobName ? currentJob : "");
-			printJobName = false;
-
-			System.out.print(" ".repeat(14));
+			System.out.printf("%-6d %-6s ", time, currentJob);
 			System.out.print("Tier 1:[");
 
 			if(readyQueue.isEmpty()) {
@@ -95,12 +89,11 @@ public class ACSSimulator1 implements Scheduler {
 				}
 			}
 
-			System.out.print("]\n");
+			System.out.println("]");
 
 			if(batchQueue.isEmpty() && readyQueue.isEmpty()) {
 				System.out.print(" ".repeat(14));
-				System.out.print("Tier 2:[");
-				System.out.print("Empty");
+				System.out.println("Tier 2:[Empty]");
 			} else if(!batchQueue.isEmpty()) {
 				System.out.print(" ".repeat(14));
 				System.out.print("Tier 2:[");
@@ -108,7 +101,7 @@ public class ACSSimulator1 implements Scheduler {
 					System.out.printf("%s (rem: %d, pri: %d), ",
 							j, j.getRemainingTime(), j.getPriority());
 				}
-				System.out.print("]\n");
+				System.out.println("]");
 			}
 
 			if(currentJob != null) {
@@ -117,8 +110,6 @@ public class ACSSimulator1 implements Scheduler {
 					currentJob.setFinishTime(time);
 					doneList.add(currentJob);
 					currentJob = null;
-
-					printJobName = true;
 				}
 			}
 
