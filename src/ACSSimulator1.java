@@ -19,7 +19,7 @@ public class ACSSimulator1 implements Scheduler {
 	public static PriorityQueue<Job> readyQueue = new PriorityQueue<>(
 			Comparator.comparingInt(Job::getPriority)
 				.thenComparingInt(Job::getArrivalTime));
-	
+
 	// tier-2 queue
 	public static PriorityQueue<Job> batchQueue = new PriorityQueue<>(
 			Comparator.comparingInt(Job::getPriority));
@@ -30,6 +30,10 @@ public class ACSSimulator1 implements Scheduler {
 	// current running job
 	public static Job currentJob = null;
 
+	private static final int AGING_INTERVAL = 4;
+	private static final Map<Job, Integer> lastDispatchTime = new HashMap<>();
+	private static final Map<Job, Integer> effectivePriority = new HashMap<>();
+
 	public static void main(String args[]) {
 		/* ACS-01
 		 *
@@ -37,20 +41,20 @@ public class ACSSimulator1 implements Scheduler {
 		 * The input should be in the same order as Job() constructor
 		 */
 		arrivalQueue.offer(new Job(1, 0, 4, 2));
-		arrivalQueue.offer(new Job(2, 1, 7, 3););
-		arrivalQueue.offer(new Job(3, 3, 2, 1););
+		arrivalQueue.offer(new Job(2, 1, 7, 3));
+		arrivalQueue.offer(new Job(3, 3, 2, 1));
 
 		new ACSSimulator1().simulate();
 		printStatistics();
 	}
-	
+
 	@Override
 	public void simulate() {
 		/* ACS-02
 		 *
 		 * Implement: Main loop scheduler. And print meaningful messages.
 		 */
-		
+
 		int time = 0;
 
 		// used for printing output
@@ -67,7 +71,7 @@ public class ACSSimulator1 implements Scheduler {
 		while(!arrivalQueue.isEmpty() ||
 			!readyQueue.isEmpty() ||
 			!batchQueue.isEmpty() || currentJob != null) {
-			
+
 			admitArrivals(time);
 
 			// usually this will be called only once when
@@ -75,7 +79,7 @@ public class ACSSimulator1 implements Scheduler {
 			if(!readyQueue.isEmpty() && currentJob == null) {
 				currentJob = readyQueue.poll();
 			}
-			
+
 			System.out.printf("%-6d %-6s ", time, printJobName ? currentJob : "");
 			printJobName = false;
 
@@ -138,11 +142,11 @@ public class ACSSimulator1 implements Scheduler {
 
 	public void contextSwitch(int time) {
 		Job previousJob = currentJob;
- 
+
 		if (previousJob != null && previousJob.isBatch()) {
 			return;
 		}
-	 
+
 		if (previousJob != null) {
 			previousJob.markAsBatch();
 			batchQueue.offer(previousJob);
@@ -179,25 +183,84 @@ public class ACSSimulator1 implements Scheduler {
 	// the aging mechanism tier 3
 	// called by simulate()
 	public void handleAging(int time) {
-		/* ACS-05
-		 *
-		 * Implement: An Aging/Ageing mechanism algorithm.
-		 * See `doc/AGING.md`
-		 */
+		if (currentJob != null) {
+			lastDispatchTime.put(currentJob, time);
+		}
+
+		for (Job job : batchQueue) {
+			lastDispatchTime.putIfAbsent(job,
+					Math.max(job.getArrivalTime(), time - Q - CS));
+		}
+
+		for (Job job : readyQueue) {
+			updateEffectivePriority(job, time);
+		}
+		for (Job job : batchQueue) {
+			updateEffectivePriority(job, time);
+		}
+
+		if (!readyQueue.isEmpty() && !batchQueue.isEmpty()) {
+			int bestReadyPriority = readyQueue.stream()
+					.mapToInt(job -> effectivePriority.getOrDefault(job, job.getPriority()))
+					.min()
+					.orElse(Integer.MAX_VALUE);
+			List<Job> promotedJobs = new ArrayList<>();
+			for (Job job : batchQueue) {
+				if (effectivePriority.getOrDefault(job, job.getPriority()) <= bestReadyPriority) {
+					promotedJobs.add(job);
+				}
+			}
+			batchQueue.removeAll(promotedJobs);
+			readyQueue.addAll(promotedJobs);
+		}
+
+		PriorityQueue<Job> agedReadyQueue = new PriorityQueue<>(
+				Comparator.comparingInt((Job job) -> effectivePriority.getOrDefault(job, job.getPriority()))
+						.thenComparingInt(Job::getArrivalTime));
+		agedReadyQueue.addAll(readyQueue);
+		readyQueue = agedReadyQueue;
+
+		PriorityQueue<Job> agedBatchQueue = new PriorityQueue<>(
+				Comparator.comparingInt((Job job) -> effectivePriority.getOrDefault(job, job.getPriority())));
+		agedBatchQueue.addAll(batchQueue);
+		batchQueue = agedBatchQueue;
+	}
+
+	private static void updateEffectivePriority(Job job, int time) {
+		int lastDispatch = lastDispatchTime.getOrDefault(job, job.getArrivalTime());
+		int waitingTime = Math.max(0, time - lastDispatch);
+		effectivePriority.put(job, job.getPriority() - waitingTime / AGING_INTERVAL);
 	}
 
 	public static void printStatistics() {
-		/* ACS-06
-		 *
-		 * Implement: Print a pretty result table showing 
-		 * each job finish time, turnaround time, and waiting time.
-		 * Inspired from the assignment PDF file.
-		 */
+		if (doneList.isEmpty()) {
+			System.out.println("No jobs completed.");
+			return;
+		}
 
-		/* ACS-07
-		 *
-		 * Implement: Print the average turnaround time, and
-		 * the average waiting time of the scheduler, similar to the PDF file.
-		 */
+		List<Job> sortedJobs = new ArrayList<>(doneList);
+		sortedJobs.sort(Comparator.comparingInt(Job::getId));
+
+		System.out.println();
+		System.out.println("ACS Scheduler Statistics");
+		System.out.printf("%-8s %10s %14s %12s%n", "Job", "Finish", "Turnaround", "Waiting");
+		System.out.println("-----------------------------------------------");
+
+		double totalTurnaround = 0;
+		double totalWaiting = 0;
+		for (Job job : sortedJobs) {
+			int turnaround = job.getTurnaroundTime();
+			int waiting = job.getWaitingTime();
+			System.out.printf("J%-7d %10d %14d %12d%n",
+					job.getId(), job.getFinishTime(), turnaround, waiting);
+			totalTurnaround += turnaround;
+			totalWaiting += waiting;
+		}
+
+		int jobCount = sortedJobs.size();
+		System.out.println("-----------------------------------------------");
+		System.out.printf("%-8s %10s %14.2f %12.2f%n", "Average", "",
+				totalTurnaround / jobCount, totalWaiting / jobCount);
 	}
+
 };

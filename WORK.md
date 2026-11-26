@@ -34,9 +34,9 @@ you have to tell them.
 |                              |  ACS-02   |  [x]  |                                                                |
 |                              |  ACS-03   |  [x]  |                                                                |
 |                              |  ACS-04   |  [x]  |                                                                |
-|                              |  ACS-05   |  [ ]  |                                                                |
-|                              |  ACS-06   |  [ ]  |                                                                |
-|                              |  ACS-07   |  [ ]  |                                                                |
+|                              |  ACS-05   |  [x]  |                                                                |
+|                              |  ACS-06   |  [x]  |                                                                |
+|                              |  ACS-07   |  [x]  |                                                                |
 | `src/ACSSimulator2.java`     |  ACS2     |  [ ]  |  Same as `ACSSimulator1`. But with different `Q=3`, and `CS=1`.|
 | `src/ACSSimulator3.java`     |  ACS3     |  [ ]  |  Same as `ACSSimulator1`. But with different `Q=2`, and `CS=2`.|
 | `src/ACSSimulator4.java`     |  ACS4     |  [ ]  |  Same as `ACSSimulator1`. But with different `Q=4`, and `CS=2`.|
