@@ -1,14 +1,6 @@
 import java.util.*;
 
 public class SJF implements Scheduler {
-    /* SJF-00
-     *
-     * Implement: Define the variables that you will use here.
-     * Make sure that variables that are constant are marked with `final`.
-     */
-
-    // NOTE (SJF-03): the declarations below are the minimum required
-    // for printStatistics() to compile. SJF-00 owner should replace or expand them.
     private int CS;
     private final PriorityQueue<Job> arrivalQueue = new PriorityQueue<>(
             Comparator.comparingInt(Job::getArrivalTime).thenComparingInt(Job::getId));
@@ -33,15 +25,6 @@ public class SJF implements Scheduler {
 
     @Override
     public void simulate() {
-        /* SJF-02
-         *
-         * Implement: Start simulation. Read `doc/SJF.md`.
-         * Make sure to print appropriate messages similar to the
-         * assignment PDF file.
-         *
-         * NOTE: Nothing will be printed and printStatistics() will show
-         * "No jobs completed." until this method is implemented.
-         */
         while (!arrivalQueue.isEmpty() || !readyQueue.isEmpty() || currentJob != null) {
             admitArrivals();
             if (currentJob != null && !readyQueue.isEmpty()
@@ -87,12 +70,6 @@ public class SJF implements Scheduler {
 
 	@Override
     public void printStatistics() {
-        /* SJF-03
-         *
-         * Print simulation statistics after simulate() has finished.
-         * Columns: Process | Finish | Turnaround | Waiting | Response
-         * Footer:  Average Turnaround, Average Waiting
-         */
         if (doneList.isEmpty()) {
             System.out.println("No jobs completed.");
             return;

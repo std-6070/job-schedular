@@ -211,5 +211,4 @@ public class ACS implements Scheduler {
 		System.out.printf("%-8s %10s %14.2f %12.2f\n", "Average", "",
 				totalTurnaround / jobCount, totalWaiting / jobCount);
 	}
-
 };
